@@ -2,6 +2,8 @@ import React, { useRef, useEffect } from 'react';
 import { Input, Button, Spin, Avatar, Typography, message } from 'antd';
 import { SendOutlined, UserOutlined, RobotOutlined, InfoCircleOutlined, CopyOutlined, StopOutlined } from '@ant-design/icons';
 import ResidentFormCard from '../GenerativeUI/ResidentFormCard';
+import WeatherCard from '../GenerativeUI/WeatherCard';
+import MaintenanceTicket from '../GenerativeUI/MaintenanceTicket';
 import { useChatContext } from '../../contexts/ChatContext';
 import type { ResidentFormData } from '../../types/schema';
 import ReactMarkdown from 'react-markdown';
@@ -11,6 +13,19 @@ import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import './markdown.css';
 
 const { Text } = Typography;
+
+const CardContainer: React.FC<{ children: React.ReactNode, delay?: number }> = ({ children, delay = 0 }) => {
+  return (
+    <div style={{ 
+      animation: `slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards`,
+      animationDelay: `${delay}s`,
+      opacity: 0,
+      transform: 'translateY(10px)'
+    }}>
+      {children}
+    </div>
+  );
+};
 
 const ChatBoard: React.FC = () => {
   const { messages, input, handleInputChange, handleSubmit, isLoading, addSystemMessage, stop } = useChatContext();
@@ -103,17 +118,41 @@ const ChatBoard: React.FC = () => {
                 )}
                 
                 {/* 渲染 Generative UI */}
-                {msg.toolInvocations?.map(tool => {
-                  if (tool.toolName === 'showResidentForm') {
+                {msg.toolInvocations?.map((tool) => {
+                    const renderCard = () => {
+                      if (tool.toolName === 'showResidentForm') {
+                        return (
+                          <ResidentFormCard 
+                            key={tool.toolCallId}
+                            initialData={tool.args}
+                            onSubmit={onFormSubmit}
+                          />
+                        );
+                      }
+                      if (tool.toolName === 'showWeather') {
+                        return (
+                          <WeatherCard 
+                            key={tool.toolCallId}
+                            {...tool.args}
+                          />
+                        );
+                      }
+                      if (tool.toolName === 'showMaintenance') {
+                        return (
+                          <MaintenanceTicket 
+                            key={tool.toolCallId}
+                            {...tool.args}
+                          />
+                        );
+                      }
+                      return null;
+                    };
+
                     return (
-                      <ResidentFormCard 
-                        key={tool.toolCallId}
-                        initialData={tool.args}
-                        onSubmit={onFormSubmit}
-                      />
+                      <CardContainer key={tool.toolCallId} delay={msg.content.length > 0 ? 0.3 : 0}>
+                        {renderCard()}
+                      </CardContainer>
                     );
-                  }
-                  return null;
                 })}
               </div>
             </div>

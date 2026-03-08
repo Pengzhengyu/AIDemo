@@ -1,17 +1,146 @@
+/* App.css */
 .app-container {
   height: 100vh;
+  width: 100vw;
+  /* Premium modern gradient background behind glass */
+  background: 
+    radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.12), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.12), transparent 25%);
+  background-color: #f3f4f6;
+  padding: 16px;
+  gap: 16px;
+  display: flex !important;
 }
 
-.sider-header {
-  padding: 16px;
-  font-size: 16px;
-  font-weight: 600;
-  border-bottom: 1px solid #f0f0f0;
-  color: #333;
+.glass-panel {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: var(--glass-border) !important;
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.sider-content {
-  padding: 16px;
-  color: #888;
-  font-size: 14px;
+.new-chat-btn {
+  border-radius: 12px !important;
+  height: 44px !important;
+  font-weight: 500;
+  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.3) !important;
+  background: var(--primary-color) !important;
+  border: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.new-chat-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45) !important;
+}
+
+.session-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.session-item:hover {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateX(4px);
+}
+.session-item.active {
+  background: #ffffff;
+  border-color: rgba(79, 70, 229, 0.2);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+}
+
+.msg-bubble {
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 100%;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  word-break: break-all;
+}
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.msg-bubble.user {
+  background: var(--user-msg-bg);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+.msg-bubble.assistant {
+  background: var(--ai-msg-bg);
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+  border: var(--glass-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+}
+
+.msg-bubble.system {
+  background: var(--sys-msg-bg);
+  color: #d48806;
+  border: 1px solid #ffe58f;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+.input-area-glass {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 20px 24px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.chat-input {
+  border-radius: 24px !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.02) !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  padding: 0 16px !important;
+  transition: all 0.3s ease !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+.chat-input:focus, .chat-input:hover {
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.1) !important;
+  border-color: rgba(79, 70, 229, 0.4) !important;
+  background: #fff !important;
+}
+
+.action-btn {
+  border-radius: 24px !important;
+  height: 48px !important;
+  width: 48px !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.action-btn:hover {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+/* 呼吸动画用于正在生成的提示 */
+.typing-pulse {
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
 }
