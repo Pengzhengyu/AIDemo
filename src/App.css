@@ -1,0 +1,17 @@
+.app-container {
+  height: 100vh;
+}
+
+.sider-header {
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #f0f0f0;
+  color: #333;
+}
+
+.sider-content {
+  padding: 16px;
+  color: #888;
+  font-size: 14px;
+}

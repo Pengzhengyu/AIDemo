@@ -1,0 +1,57 @@
+.markdown-body {
+  word-break: break-word;
+  line-height: 1.6;
+}
+.markdown-body p {
+  margin-bottom: 0.5em;
+}
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+.markdown-body a {
+  color: #1677ff;
+}
+.markdown-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #d9d9d9 inset;
+}
+.markdown-body th, .markdown-body td {
+  border: 1px solid #d9d9d9;
+  padding: 8px 12px;
+}
+.markdown-body th {
+  background: #fafafa;
+  font-weight: 600;
+}
+.markdown-body img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.markdown-body pre {
+  margin: 12px 0 !important;
+  border-radius: 8px !important;
+}
+.markdown-body code {
+  background: rgba(0, 0, 0, 0.04);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 85%;
+}
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 100%;
+}
+.markdown-body blockquote {
+  margin: 12px 0;
+  padding: 0 1em;
+  color: #6a737d;
+  border-left: 0.25em solid #dfe2e5;
+}
